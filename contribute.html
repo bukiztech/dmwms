@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate to help</title>
+    <link rel="stylesheet" href="waste.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/jpeg" href="waste.jpeg">
+        <!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/699f6cf51a97751c3645c6a6/1jibda9ee';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</head>
+<body>
+     <header>
+        <img src="waste.jpeg" alt="Logo" class="logo"> 
+
+            <nav>
+                <a href="waste.html">Home Page</a>
+                <a href="report.html">Report</a>
+                <a href="volunteer.html">Volunteers</a>
+                <a href="contribute.html">Contribute</a>
+                <a href="recycle.html">Recycling</a>
+                <a href="Talk to us.html">Suggestion box</a>
+            </nav>
+    <div class="dashboard-link" id="dashboardLink" style="display: none;">
+        <a href="#" id="dashboardAnchor">Dashboard</a>
+    </div>
+    </header>
+
+    <main>
+        <div class="card" id="contribute">
+        <h3 style="color: #27ae60; text-align: center;">Contribute (Donate)</h3>
+           <form id="donateForm" action="/api/donate" method="POST">
+                <input type="text" name="dname" placeholder="Full Name (optional)">
+                <input type="number" name="amount" placeholder="Amount (FCFA)" required>
+                <button type="submit">Donate Funds</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>Contact Us: douala@dmwms.gov.cm | Phone: +237 674909105</p>
+        <p>&copy; 2026 Douala Metropolitan Waste Management System. All rights reserved.</p>
+    </footer>
+    <script src="app.js"></script>
+    <script>
+        // Form validation
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function (e) {
+                const inputs = form.querySelectorAll('input[required]');
+                let valid = true;
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        valid = false;
+                        input.style.borderColor = 'red';
+                    } else {
+                        input.style.borderColor = '#ddd';
+                    }
+                });
+                if (!valid) {
+                    e.preventDefault();
+                    alert('Please fill in all required fields.');
+                }
+            });
+        });
+
+        // Animation on load
+        document.addEventListener('DOMContentLoaded', function () {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s, transform 0.5s';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>

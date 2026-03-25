@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Waste</title>
+    <link rel="stylesheet" href="waste.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/jpeg" href="waste.jpeg">
+        <!--Start of Tawk.to Script-->
+        <script type="text/javascript">
+        var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+        (function(){
+        var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+        s1.async=true;
+        s1.src='https://embed.tawk.to/699f6cf51a97751c3645c6a6/1jibda9ee';
+        s1.charset='UTF-8';
+        s1.setAttribute('crossorigin','*');
+        s0.parentNode.insertBefore(s1,s0);
+        })();
+        </script>
+        <!--End of Tawk.to Script-->
+</head>
+<body>
+   <header>
+        <img src="waste.jpeg" alt="Logo" class="logo"> 
+
+            <nav>
+                <a href="waste.html">Home Page</a>
+                <a href="report.html">Report</a>
+                <a href="volunteer.html">Volunteers</a>
+                <a href="contribute.html">Contribute</a>
+                <a href="recycle.html">Recycling</a>
+                <a href="Talk to us.html">Suggestion box</a>
+            </nav>
+    <div class="dashboard-link" id="dashboardLink" style="display: none;">
+        <a href="#" id="dashboardAnchor">Dashboard</a>
+    </div>
+
+    </header>
+<main>
+     <div class="card" id="report">
+            <h3 style="color: #27ae60; text-align: center;">Report Waste</h3>
+            <form action="/api/report" method="GET" id="reportForm">
+                <input type="hidden" name="action" value="report">
+                <input type="text" name="nhood" placeholder="Neighborhood" required>
+                <input type="text" name="desc" placeholder="Type of waste disposed" required>
+                <button type="submit">Send Report</button>
+            </form>
+    </div>
+</main>
+    <footer>
+        <p>Contact Us: hygiene@douala.gov.cm | Phone: +237 123 456 789</p>
+        <p>&copy; 2026 Douala Urban Hygiene Portal. All rights reserved.</p>
+    </footer>
+     <script src="app.js"></script>
+</body>
+</html>

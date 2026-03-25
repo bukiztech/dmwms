@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login/Register - DOUALA METROPOLITAN WASTE MANAGEMENT SYSTEM</title>
+    <link rel="stylesheet" href="waste.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/jpeg" href="waste.jpeg">
+</head>
+<body>
+    <header>
+        <img src="waste.jpeg" alt="Logo" class="logo">
+        <h1>DOUALA METROPOLITAN WASTE MANAGEMENT SYSTEM - User Portal</h1>
+    </header>
+    
+    <div class="auth-container">
+        <div class="auth-tabs">
+            <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+            <div class="auth-tab" onclick="switchAuthTab('register')">Register</div>
+        </div>
+        
+        <!-- Login Form -->
+        <div id="loginform" class="auth-form active">
+            <h2 style="color: #27ae60; text-align: center;">Welcome Back!</h2>
+            <form id="loginForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                
+                <div id="login-message" class="message"></div>
+                <div id="login-loading" class="loading">Processing...</div>
+                
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+        </div>
+        
+        <!-- Register Form -->
+        <div id="registerform" class="auth-form">
+            <h2 style="color: #27ae60; text-align: center;">Create Account</h2>
+            <form id="registerForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="reg-name" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="reg-email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="reg-phone" placeholder="e.g., 612345678" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Neighborhood</label>
+                    <select id="reg-neighborhood" required>
+                        <option value="">Select your neighborhood</option>
+                        <option value="Akwa">Akwa</option>
+                        <option value="Bonaberi">Bonaberi</option>
+                        <option value="Bonapriso">Bonapriso</option>
+                        <option value="Deido">Deido</option>
+                        <option value="Yassa">Yassa</option>
+                        <option value="Logbessou">Logbessou</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" placeholder="Create a password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="reg-confirm" placeholder="Confirm your password" required>
+                </div>
+                
+                <div id="register-message" class="message"></div>
+                <div id="register-loading" class="loading">Processing...</div>
+                
+                <button type="submit" class="btn-submit">Register</button>
+            </form>
+        </div>
+        
+        <div class="back-link">
+            <a href="Begin.html">← Back to Home</a>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Contact Us: douala@dmwms.gov.cm | Phone: +237 674909105</p>
+        <p>&copy; 2026 Douala Metropolitan Waste Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

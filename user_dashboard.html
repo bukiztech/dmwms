@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Douala Waste Management</title>
+    <link rel="stylesheet" href="waste.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/jpeg" href="waste.jpeg">
+</head>
+<body>
+    <div class="nav-bar">
+        <img src="waste.jpeg" alt="Logo" class="logo">
+        <h2>Douala Waste Management - User Portal</h2>
+        <div>
+            <a href="waste.html">Public Site</a>
+            <a href="#" id="logoutBtn" class="logout-btn">Logout</a>
+        </div>
+    </div>
+    
+    <div class="user-dashboard">
+        <div class="welcome-header" id="welcome-header">
+            <h1>Welcome, <span id="user-name">User</span>!</h1>
+            <p>Your neighborhood: <span id="user-neighborhood">Unknown</span></p>
+        </div>
+        
+        <div class="quick-actions">
+            <div class="action-card" onclick="window.location.href='report.html'">
+                <div class="icon">⚠️</div>
+                <h3>Report Waste</h3>
+                <p>Report illegal dumping or waste issues in your area</p>
+            </div>
+            
+            <div class="action-card" onclick="window.location.href='volunteer.html'">
+                <div class="icon">🤝</div>
+                <h3>Volunteer</h3>
+                <p>Join our volunteer program for cleanup activities</p>
+            </div>
+            
+            <div class="action-card" onclick="window.location.href='recycle.html'">
+                <div class="icon">♻️</div>
+                <h3>Recycle</h3>
+                <p>Recycle your waste and earn money</p>
+            </div>
+            
+            <div class="action-card" onclick="window.location.href='contribute.html'">
+                <div class="icon">💰</div>
+                <h3>Donate</h3>
+                <p>Support our course through donations</p>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h2>Your Collection Schedule</h2>
+            <div class="schedule-info" id="schedule-info">
+                <p>Loading your neighborhood schedule...</p>
+            </div>
+        </div>
+        
+      <div class="info-section">
+            <h2>Recent Reports in Your Neighborhood</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: #27ae60; color: white;">
+                        <th style="padding: 12px;">Description</th>
+                        <th style="padding: 12px;">Status</th>
+                        <th style="padding: 12px;">Date</th>
+                    </tr>
+                </thead>
+                <tbody id="neighborhood-reports">
+                    <tr><td colspan="3" style="text-align: center; padding: 20px;">Loading reports...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="info-section">
+            <h2>Your Activity Summary</h2>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center;">
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    <div style="font-size: 30px; color: #27ae60;">📊</div>
+                    <h3 id="report-count">0</h3>
+                    <p>Reports Submitted</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    <div style="font-size: 30px; color: #27ae60;">♻️</div>
+                    <h3 id="recycle-count">0</h3>
+                    <p>Recycling Activities</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    <div style="font-size: 30px; color: #27ae60;">🤝</div>
+                    <h3 id="volunteer-count">0</h3>
+                    <p>Volunteer Events</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Contact Us: hygiene@douala.gov.cm | Phone: +237 123 456 789</p>
+        <p>&copy; 2026 Douala Urban Waste Management. All rights reserved.</p>
+    </footer>
+    
+   <script src="app.js"></script>
+</body>
+</html>

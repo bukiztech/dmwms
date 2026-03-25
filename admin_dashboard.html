@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Douala Waste Management</title>
+    <link rel="stylesheet" href="waste.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/jpeg" href="waste.jpeg">
+</head>
+<body>
+    <div class="nav-bar">
+        <img src="waste.jpeg" alt="Logo" class="logo">
+        <h2>Admin Dashboard - Douala Waste Management</h2>
+        <a href="waste.html">Back to Public Site</a>
+        <a href="#" id="logoutBtn" class="logout-btn">Logout</a>
+    </div>
+    
+    <div class="dashboard-container">
+        <!-- Statistics Cards -->
+        <div class="stats-grid" id="stats-container">
+            <div class="stat-card">
+                <h3>Total Reports</h3>
+                <p class="number" id="total-reports">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Reports</h3>
+                <p class="number" id="pending-reports">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Resolved Reports</h3>
+                <p class="number" id="resolved-reports">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Volunteers</h3>
+                <p class="number" id="total-volunteers">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Donations</h3>
+                <p class="number" id="total-donations">0 FCFA</p>
+            </div>
+            <div class="stat-card">
+                <h3>Recycling (kg)</h3>
+                <p class="number" id="total-recycled">0 kg</p>
+            </div>
+            <div class="stat-card">
+                <h3>Submisions</h3>
+                <p class="number" id="total-submistions">0</p>
+            </div>
+        </div>
+        
+        <!-- Tab Navigation -->
+        <div class="tab-container">
+            <button class="tab-button" onclick="showTab('users')">Users</button>
+            <button class="tab-button active" onclick="showTab('reports')">Reports</button>
+            <button class="tab-button" onclick="showTab('volunteers')">Volunteers</button>
+            <button class="tab-button" onclick="showTab('donations')">Donations</button>
+            <button class="tab-button" onclick="showTab('recycling')">Recycling</button>
+            <button class="tab-button" onclick="showTab('submision')">Submision</button>
+            <button class="tab-button" onclick="showTab('schedules')">Schedules</button>
+        </div>
+        
+        <!-- Reports Tab -->
+        <div id="reports-tab" class="tab-content active">
+            <div class="data-table">
+                <h2>Waste Reports</h2>
+                <table id="reports-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Neighborhood</th>
+                            <th>Description</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reports-tbody">
+                        <tr><td colspan="7">Loading reports...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+         <!-- Submision Tab -->
+        <div id="submision-tab" class="tab-content">
+            <div class="data-table">
+            <h2>Submisions</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Category</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="submision-table">
+                    <tr><td colspan="7">Loading users...</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+        <!-- User Tab -->
+        <div id="users-tab" class="tab-content">
+            <div class="data-table">
+            <h2>Registered Users</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Neighborhood</th>
+                        <th>Registration Date</th>
+                    </tr>
+                </thead>
+                <tbody id="users-tbody">
+                    <tr><td colspan="6">Loading users...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!--Volunteers Tab-->
+        <div id="volunteers-tab" class="tab-content">
+            <div class="data-table">
+                <h2>Volunteers</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Registration Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="volunteers-tbody">
+                        <tr><td colspan="3">Loading volunteers...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Donations Tab -->
+        <div id="donations-tab" class="tab-content">
+            <div class="data-table">
+                <h2>Donations</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Amount (FCFA)</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donations-tbody">
+                        <tr><td colspan="3">Loading donations...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Recycling Tab -->
+        <div id="recycling-tab" class="tab-content">
+            <div class="data-table">
+                <h2>Recycling Records</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Location</th>
+                            <th>Waste Type</th>
+                            <th>Quantity (kg)</th>
+                            <th>Value (FCFA)</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recycling-tbody">
+                        <tr><td colspan="7">Loading recycling records...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Schedules Tab -->
+        <div id="schedules-tab" class="tab-content">
+            <div class="data-table">
+                <h2>Collection Schedules</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Neighborhood</th>
+                            <th>Pickup Day</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="schedules-tbody">
+                        <tr><td colspan="3">Loading schedules...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+   <script src="app.js"></script>
+</body>
+</html>

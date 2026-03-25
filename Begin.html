@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMWMS</title>
+    <link rel="stylesheet" href="waste.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/jpeg" href="waste.jpeg">
+    <style>
+        /* Additional styles for Begin page */
+        .begin-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60vh;
+            gap: 30px;
+            padding: 40px 20px;
+            flex-wrap: wrap;
+        }
+        
+        .begin-card {
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid #27ae60;
+        }
+        
+        .begin-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(39, 174, 96, 0.3);
+        }
+        
+        .begin-card h3 {
+            color: #27ae60;
+            font-size: 24px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #27ae60;
+            padding-bottom: 10px;
+        }
+        
+        .begin-card button {
+            width: 80%;
+            padding: 15px;
+            font-size: 18px;
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 0;
+        }
+        
+        .begin-card button:hover {
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+            transform: scale(1.05);
+        }
+        
+        .begin-card p {
+            color: #666;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .admin-card {
+            border: 2px solid #e74c3c;
+        }
+        
+        .admin-card h3 {
+            color: #e74c3c;
+            border-bottom-color: #e74c3c;
+        }
+        
+        .admin-card button {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+        }
+        
+        .admin-card button:hover {
+            background: linear-gradient(45deg, #c0392b, #e74c3c);
+        }
+        
+        @media (max-width: 768px) {
+            .begin-container {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            .begin-card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body style="background-image: url('cans.jfif'); background-size: cover; background-attachment: fixed;">
+    <header>
+        <img src="waste.jpeg" alt="Logo" class="logo">
+        <h1>DOUALA METROPOLITAN WASTE MANAGEMENT SYSTEM</h1>
+    </header>
+    
+    <div class="begin-container">
+        <!-- User Card -->
+        <div class="begin-card">
+            <h3>👤 User Access</h3>
+            <p>Register or login to report waste, join volunteer programs, and track recycling</p>
+            <form action="user_login.html">
+                <button type="submit">Continue as User</button>
+            </form>
+            <p>New user? Register in the next screen</p>
+        </div>
+
+        <!-- Admin Card -->
+        <div class="begin-card admin-card">
+            <h3>🔒 Admin Access</h3>
+            <p>Monitor reports, manage volunteers, track donations, and view statistics</p>
+            <form action="admin_login.html">
+                <button type="submit">Enter as Admin</button>
+            </form>
+            <p>Authorized personnel only</p>
+        </div>
+    </div>
+
+    <section background color= "black">
+        <div class="info-section">
+            <h2>Welcome to DOUALA METROPOLITAN WASTE MANAGEMENT SYSTEM</h2>
+            <p>Join us in keeping Douala clean and sustainable. Choose your access type above to get started.</p>
+            
+            <h2>What is waste management?</h2>
+            <p>Waste management is the systematic process of collecting, transporting, treating, and disposing of waste to protect public health and the environment while promoting sustainability.
+        Definition and Purpose
+        Waste management encompasses all activities aimed at handling waste from its generation to final disposal. 
+    Its primary goals are to reduce the adverse effects of waste on human health, the environment, and natural resources,
+    and to promote sustainable practices such as recycling and resource recovery. Effective waste management also helps prevent pollution, conserve energy, and support the development of livable, sustainable communities...</p>
+            
+            <h2>Our Services</h2>
+            <ul>
+                <li><strong>Report Waste:</strong> Report illegal dumping and waste issues in your neighborhood</li>
+                <li><strong>Volunteer Program:</strong> Join our team of volunteers for cleanup activities</li>
+                <li><strong>Recycling Program:</strong> Earn money by recycling your waste</li>
+                <li><strong>Donations:</strong> Support our cause through financial contributions</li>
+                <li><strong>Collection Schedule:</strong> View waste collection times in your area</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <p>Contact Us: douala@dmwms.gov.cm | Phone: +237 674909105</p>
+        <p>&copy; 2026 Douala Metropolitan Waste Management System. All rights reserved.</p>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>

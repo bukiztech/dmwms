@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talk to us - Douala Waste Management</title>
+    <link rel="stylesheet" href="waste.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/jpeg" href="waste.jpeg">
+    <!-- ===== YOUR TAWK.TO WIDGET SCRIPT ===== -->
+    <!-- Replace this with your actual widget code from tawk.to dashboard -->
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/699f6cf51a97751c3645c6a6/1jibc3ae1';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    <!--End of Tawk.to Script-->
+
+    // Optional: pass user info to tawk.to if logged in
+    Tawk_API.onLoad = function() {
+        const userName = sessionStorage.getItem('user_name');
+        const userEmail = sessionStorage.getItem('user_email');
+        if (userName) {
+            Tawk_API.setAttributes({
+                name: userName,
+                email: userEmail || '',
+                neighborhood: sessionStorage.getItem('user_neighborhood') || ''
+            });
+        }
+    };
+
+    // Helper to start chat with a predefined message
+    window.startChat = function(msg) {
+        if (Tawk_API.isChatMaximized()) {
+            Tawk_API.sendMessage(msg);
+        } else {
+            Tawk_API.maximize();
+            setTimeout(() => Tawk_API.sendMessage(msg), 1000);
+        }
+    };
+    </script>
+    <!-- ===== END TAWK.TO WIDGET ===== -->
+</head>
+<body>
+   <header>
+        <img src="waste.jpeg" alt="Logo" class="logo"> 
+
+            <nav>
+                <a href="waste.html">Home Page</a>
+                <a href="report.html">Report</a>
+                <a href="volunteer.html">Volunteers</a>
+                <a href="contribute.html">Contribute</a>
+                <a href="recycle.html">Recycling</a>
+                <a href="Talk to us.html">Suggestion box</a>
+            </nav>
+    <div class="dashboard-link" id="dashboardLink" style="display: none;">
+        <a href="#" id="dashboardAnchor">Dashboard</a>
+    </div>
+
+    </header>
+   
+    <div class="hero">
+        <h2>💬 Chat with Our AI Assistant</h2>
+        <p>Available 24/7 to answer your waste management questions. Click the chat bubble at the bottom right to start.</p>
+    </div>
+
+    <div class="us-container">
+        <div class="us-main-content">
+            <h3 style="color: #27ae60; text-align: center;">🤖 How to Use the AI</h3>
+            <p>Simply click the chat widget in the bottom‑right corner of the page and type your question. The AI can help with:</p>
+            <ul>
+                <li>Reporting illegal dumping</li>
+                <li>Recycling guidelines and rates</li>
+                <li>Collection schedules</li>
+                <li>Volunteer opportunities</li>
+                <li>Hazardous waste disposal</li>
+                <li>Composting tips</li>
+            </ul>
+
+            <h4 style="margin-top: 30px;">Try these example questions:</h4>
+            <div class="quick-chips">
+                <span class="chip" onclick="startChat('How do I report illegal dumping?')">🚨 Report dumping</span>
+                <span class="chip" onclick="startChat('What are the recycling rates?')">💰 Recycling rates</span>
+                <span class="chip" onclick="startChat('When is my collection day?')">📅 Collection day</span>
+                <span class="chip" onclick="startChat('How can I volunteer?')">🤝 Volunteer</span>
+                <span class="chip" onclick="startChat('Where to dispose of batteries?')">🔋 Hazardous waste</span>
+                <span class="chip" onclick="startChat('How to start composting?')">🌱 Composting</span>
+            </div>
+
+            <div style="margin-top: 40px; background: #f8f9fa; padding: 20px; border-radius: 15px;">
+                <h4 style="color: #27ae60; text-align: center;">📝 Can't chat now? Leave a message</h4>
+                <form id="suggestionForm" action="/api/suggestion" method="GET">
+                    <input type="hidden" name="action" value="suggestion">
+                    <div style="margin-bottom: 15px;">
+                        <input type="text" name="name" placeholder="Your name (optional)" style="width:100%; padding:10px; border:2px solid #ddd; border-radius:8px;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <input type="email" name="email" placeholder="Your email *" required style="width:100%; padding:10px; border:2px solid #ddd; border-radius:8px;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <select name="category" required style="width:100%; padding:10px; border:2px solid #ddd; border-radius:8px;">
+                            <option value="">Select category *</option>
+                            <option value="suggestion">💡 Suggestion</option>
+                            <option value="question">❓ Question</option>
+                            <option value="complaint">👎 Complaint</option>
+                            <option value="other">📌 Other</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <input type="text" name="subject" placeholder="Subject *" required style="width:100%; padding:10px; border:2px solid #ddd; border-radius:8px;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <textarea name="message" placeholder="Your message *" required rows="4" style="width:100%; padding:10px; border:2px solid #ddd; border-radius:8px;"></textarea>
+                    </div>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <h3>❓ Frequently Asked Questions</h3>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none';">How to report illegal dumping?</div>
+                <div class="faq-answer">Go to the Report page, fill in the neighborhood and description, then click on the map to mark the location. Our team investigates within 24 hours.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none';">Recycling rates?</div>
+                <div class="faq-answer">Plastic: 50 CFA/kg, Paper: 25 CFA/kg, Glass: 30 CFA/kg, Metal: 100 CFA/kg, Aluminum: 200 CFA/kg.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none';">Collection days?</div>
+                <div class="faq-answer">Akwa: Monday 9AM, Bonaberi: Tuesday 10AM, Bonapriso: Wednesday 8AM, Deido: Thursday 11AM, Yassa: Friday 9AM, Logbessou: Saturday 10AM.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none';">How to become a volunteer?</div>
+                <div class="faq-answer">Visit the Volunteers page and fill the registration form. We'll contact you within 48 hours.</div>
+            </div>
+
+             <hr style="margin: 20px 0;">
+
+            <h4>📊 Live Support Stats</h4>
+            <p><strong>Response time:</strong> &lt; 2 minutes</p>
+            <p><strong>AI online:</strong> 24/7</p>
+            <p><strong>Human agents:</strong> Mon-Fri 8AM-6PM</p>
+
+            <!-- Admin access link -->
+            <div class="admin-link">
+                <a href="https://dashboard.tawk.to" target="_blank">🔐 Admin: Login to tawk.to Dashboard</a>
+                <p>(Admins can manage AI, view transcripts, and respond here)</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Contact Us: hygiene@douala.gov.cm | Phone: +237 123 456 789</p>
+        <p>&copy; 2026 Douala Urban Hygiene Portal. AI-powered by tawk.to</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

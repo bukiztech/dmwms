@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recycling</title>
+    <link rel="stylesheet" href="waste.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/jpeg" href="waste.jpeg">
+        <!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/699f6cf51a97751c3645c6a6/1jibc3ae1';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</head>
+<body>
+    <header>
+        <img src="waste.jpeg" alt="Logo" class="logo"> 
+
+            <nav>
+                <a href="waste.html">Home Page</a>
+                <a href="report.html">Report</a>
+                <a href="volunteer.html">Volunteers</a>
+                <a href="contribute.html">Contribute</a>
+                <a href="recycle.html">Recycling</a>
+                <a href="Talk to us.html">Suggestion box</a>
+            </nav>
+    <div class="dashboard-link" id="dashboardLink" style="display: none;">
+        <a href="#" id="dashboardAnchor">Dashboard</a>
+    </div>
+
+    </header>
+
+    <main>
+        <div class="card" id="contribute">
+        <h3 style="color: #27ae60; text-align: center;">Recycling your waste with us</h3>
+            <form action="/api/recycle" method="GET" id="recycleForm">
+                <input type="hidden" name="action" value="recycle">
+                <label for="dname">Name</label>
+                <input type="text" name="dname" placeholder="Full Name (optional)" >
+                
+                <label for="phone">Telephone</label>
+                <input type="text" name="phone" placeholder="Telephone Number" required>
+                
+                <label for="location">Location</label>
+                <input type="text" name="location" placeholder="Location (Neighborhood)" required>
+                
+                <label for="wasteType">Waste-Type</label>
+                <select name="wasteType" id="wasteType" required>
+                    <option value="">Select waste type</option>
+                    <option value="plastic">Plastic</option>
+                    <option value="paper">Paper</option>
+                    <option value="glass">Glass</option>
+                    <option value="metal">Metal</option>
+                    <option value="organic">Organic</option>
+                </select><br>
+                
+                <label for="nmass">Quantity</label>
+                <input type="number" name="nmass" id="nmass" placeholder="Quantity of waste (in Kg)" min="0.1" step="0.1" required>
+                
+                <div id="valueDisplay" style="display:none; padding: 15px; margin: 10px; background: #d4edda; border-radius: 6px; border: 2px solid #28a745;">
+                    <h4 style="margin: 0; color: #155724;">Estimated Value: <span id="calculatedValue">0</span> CFA</h4>
+                    <p style="margin: 5px 0 0 0; font-size: 0.9em; color: #155724;">Rate: <span id="rateDisplay">0</span> CFA per Kg</p>
+                </div>
+                
+                <button type="submit">Recycle</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>Contact Us: douala@dmwms.gov.cm | Phone: +237 674909105</p>
+        <p>&copy; 2026 Douala Metropolitan Waste Management System. All rights reserved.</p>
+    </footer>
+<script src="app.js"></script>
+</body>
+</html>

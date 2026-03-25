@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOUALA METROPOLITAN WASTE MANAGEMENT SYSTEM App</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="waste.css">
+    <link rel="icon" type="image/jpeg" href="waste.jpeg">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+    <!-- Tawk.to Script (keep if you want) -->
+    <script type="text/javascript">
+        var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+        (function(){
+            var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+            s1.async=true;
+            s1.src='https://embed.tawk.to/699f6cf51a97751c3645c6a6/1jibda9ee';
+            s1.charset='UTF-8';
+            s1.setAttribute('crossorigin','*');
+            s0.parentNode.insertBefore(s1,s0);
+        })();
+    </script>
+</head>
+<body>
+    <header> 
+        <img src="waste.jpeg" alt="Logo" class="logo">
+        <nav>
+            <a href="waste.html">Home Page</a>
+            <a href="report.html">Report</a>
+            <a href="volunteer.html">Volunteers</a>
+            <a href="contribute.html">Contribute</a>
+            <a href="recycle.html">Recycling</a>
+            <a href="Talk to us.html">Suggestion box</a>
+        </nav>
+    <div class="dashboard-link" id="dashboardLink" style="display: none;">
+        <a href="#" id="dashboardAnchor">Dashboard</a>
+    </div>
+    </header>
+
+    <main>
+        <div class="info-section">
+            <h2>What is waste management?</h2>
+            <p>Waste management is the systematic process of collecting, transporting, treating, and disposing of waste to protect public health and the environment while promoting sustainability.
+        Definition and Purpose
+        Waste management encompasses all activities aimed at handling waste from its generation to final disposal. 
+    Its primary goals are to reduce the adverse effects of waste on human health, the environment, and natural resources,
+    and to promote sustainable practices such as recycling and resource recovery. Effective waste management also helps prevent pollution, conserve energy, and support the development of livable, sustainable communities...</p>
+            <!-- ... rest of the info ... -->
+
+             <h2>Waste management services</h2>
+            <p>The different services used to manage waste will depend on plenty of factors, including the type and
+                amount of waste produced. There are plenty of ways to get started handling waste more efficiently:</p>
+            <ul>
+                <li><strong>Audit:</strong> In order to create an effective waste management plan, businesses can
+                    conduct an audit to figure out the type, quantity, and frequency of the waste they produce</li>
+                <li><strong>Plan:</strong> Using the information from such an audit, the business can have a formal
+                    waste management service draw up a plan for disposing of its waste. This will usually include a cost
+                    estimate</li>
+                <li><strong>Equipment:</strong> Depending on the plan, businesses may receive equipment from the waste
+                    management company. This could be as simple as designated recycling bins</li>
+                <li><strong>Collection:</strong> Waste managers collect the waste as needed</li>
+                <li><strong>Tracking:</strong> By organizing their waste management efforts, businesses can track their
+                    progress against predetermined goals</li>
+            </ul>
+            
+            <h2>Different waste management methods</h2>
+            <ul>
+                <li>1. Recycling</li>
+                <li>2. Incineration</li>
+                <li>3. Waste-to-energy</li>
+                <li>4. Landfill</li>
+                <li>5. Anaerobic digestion</li>
+            </ul>
+            
+            <h2>The importance of waste management</h2>
+            <ul>
+                <li><strong>Public Health:</strong> Proper waste management reduces the risk of disease outbreaks caused
+                    by unsanitary conditions, improving overall community health.</li>
+                <li><strong>Environmental Protection:</strong> Effective waste disposal helps protect local ecosystems
+                    and waterways from pollution, maintaining biodiversity.</li>
+                <li><strong>Economic Development:</strong> A clean environment can attract businesses and
+                    tourism, boosting the local economy.</li>
+                <li><strong>Resource Recovery:</strong> Recycling and waste reduction initiatives can turn waste into
+                    valuable resources, promoting sustainability.</li>
+            </ul>
+            
+            <h2>Waste Management Tips</h2>
+            <ul>
+                <li>Separate recyclables from regular waste to reduce landfill contributions.</li>
+                <li>Use reusable bags and containers to minimize plastic waste.</li>
+                <li>Compost organic waste to create natural fertilizer.</li>
+                <li>Participate in community clean-up events to keep neighborhoods clean.</li>
+                <li>Reduce food waste by planning meals and using leftovers creatively.</li>
+            </ul>
+            
+            <h2>Environmental Advice</h2>
+            <ul>
+                <li>Conserve water by fixing leaks and using efficient appliances.</li>
+                <li>Plant trees and support green spaces to combat climate change.</li>
+                <li>Use public transport or bicycles to reduce carbon emissions.</li>
+                <li>Educate others about environmental protection for a collective impact.</li>
+            </ul>
+        </div>
+
+        </div>
+
+        <div class="card" style="width: 90%; max-width: 640px;">
+            <h3>Access System Dashboard</h3>
+            <p>View Waste Carrier Schedules, Historical Cleaning Events, and Active Reports.</p>
+            <button id="dashboardButton">Open Dashboard</button>
+        </div>
+    </main>
+
+    <section class="map-section">
+        <h2>Douala Waste Collection Map</h2>
+        <p>View the neighborhoods where waste collection services are provided.</p>
+        <p>Click anywhere on the map to <strong>Report Illegal Disposal</strong> (Red Marker).</p>
+        <div id="map"></div>
+        <div class="map-legend">
+            <h4>Waste Collector Routes</h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+                <div class="legend-item"><span class="color-box" style="background:#e74c3c;"></span>Akwa</div>
+                <div class="legend-item"><span class="color-box" style="background:#3498db;"></span>Bonaberi</div>
+                <div class="legend-item"><span class="color-box" style="background:#27ae60;"></span>Bonapriso</div>
+                <div class="legend-item"><span class="color-box" style="background:#9b59b6;"></span>Deido</div>
+                <div class="legend-item"><span class="color-box" style="background:#f39c12;"></span>Yassa</div>
+                <div class="legend-item"><span class="color-box" style="background:#1abc9c;"></span>Logbessou</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Contact Us: douala@dmwms.gov.cm | Phone: +237 674909105</p>
+        <p>&copy; 2026 Douala Metropolitan Waste Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
